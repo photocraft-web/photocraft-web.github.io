@@ -65,6 +65,13 @@ jobs:
 
           cp -a "$(dirname "$INDEX")/." site/
 
+          # PhotoCraft v0.23.1 imports wasm-bindgen snippets from app/snippets/,
+          # while the release zip puts snippets/ at the site root.
+          if [ -d site/snippets ]; then
+            mkdir -p site/app/snippets
+            cp -a site/snippets/. site/app/snippets/
+          fi
+
           touch site/.nojekyll
           echo "$PHOTOCRAFT_VERSION" > site/version.txt
 
