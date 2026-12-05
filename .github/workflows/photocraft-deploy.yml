@@ -65,11 +65,14 @@ jobs:
 
           cp -a "$(dirname "$INDEX")/." site/
 
-          # PhotoCraft v0.23.1 imports wasm-bindgen snippets from app/snippets/,
+          # PhotoCraft v0.23.0 and v0.23.1 import wasm-bindgen snippets from app/snippets/,
           # while the release zip puts snippets/ at the site root.
-          if [ -d site/snippets ]; then
-            mkdir -p site/app/snippets
-            cp -a site/snippets/. site/app/snippets/
+          if [ -d "site/snippets" ] && [ ! -L "site/snippets" ] && [ -d "site/app" ]; then
+            # Ensure site/snippets is not empty before copying
+            if [ -n "$(ls -A site/snippets 2>/dev/null)" ]; then
+              mkdir -p "site/app/snippets"
+              cp -a "site/snippets/." "site/app/snippets/"
+            fi
           fi
 
           touch site/.nojekyll
